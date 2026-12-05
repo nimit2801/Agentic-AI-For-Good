@@ -7,7 +7,7 @@ export default function AnnouncementBar() {
     <div className="announcement-bar w-full bg-[#1A1A1A] text-white text-xs sm:text-sm py-2.5 px-3 sm:px-4 text-center relative z-[60] leading-tight">
       <>
         <Link
-          href="/newsletter/latest"
+          href="/newsletter"
           className="inline-flex items-center gap-1.5 sm:gap-2 hover:text-[#D4754E] transition-colors duration-200"
         >
           <span className="inline-flex items-center gap-1 sm:gap-1.5">
@@ -15,9 +15,9 @@ export default function AnnouncementBar() {
               New
             </span>
             <span className="truncate max-w-[220px] xs:max-w-none">
-              Weekly newsletter with catalog picks and agent news ·{' '}
+              First issue of the Agentic AI For Good newsletter coming soon ·{' '}
               <span className="underline underline-offset-2 decoration-[#D4754E]/50 hover:decoration-[#D4754E]">
-                Read
+                Sign up
               </span>
             </span>
           </span>

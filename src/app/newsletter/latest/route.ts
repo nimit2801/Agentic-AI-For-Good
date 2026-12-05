@@ -5,5 +5,6 @@ export const dynamic = 'force-dynamic'
 
 export async function GET() {
   const [latest] = await listIssues()
-  return NextResponse.redirect(`${SITE_URL}/newsletter${latest ? `/${latest.date}` : ''}`, 307)
+  const dest = latest ? `${SITE_URL}/newsletter/${latest.date}` : `${SITE_URL}/newsletter`
+  return NextResponse.redirect(dest, 307)
 }

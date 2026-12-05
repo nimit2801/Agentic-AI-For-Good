@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { retiredNewsletterRedirects } from './src/lib/newsletter-routes'
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -28,6 +29,9 @@ const nextConfig: NextConfig = {
         destination: 'https://us.i.posthog.com/:path*',
       },
     ]
+  },
+  async redirects() {
+    return retiredNewsletterRedirects()
   },
   skipTrailingSlashRedirect: true,
 }

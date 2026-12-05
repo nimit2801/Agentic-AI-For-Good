@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server'
 import { sendEmail, buildUnsubscribeUrl } from '@/lib/email'
 import WeeklyDigestEmail from '@/emails/WeeklyDigestEmail'
 import { createElement } from 'react'
-import { getDigestTools, issueUrl, istDateKey } from '@/lib/newsletter'
+import { NEWSLETTER_EMAIL_SENDS_ENABLED, getDigestTools, issueUrl, istDateKey } from '@/lib/newsletter'
 
 export const maxDuration = 300
 
@@ -11,6 +11,10 @@ export async function GET(req: Request) {
   const authHeader = req.headers.get('authorization')
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
+  if (!NEWSLETTER_EMAIL_SENDS_ENABLED) {
+    return NextResponse.json({ skipped: true, reason: 'sends-paused', sent: 0 })
   }
 
   const supabase = createServerSupabaseClient()

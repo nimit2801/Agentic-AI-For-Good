@@ -1,5 +1,6 @@
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import type { MetadataRoute } from 'next'
+import { newsletterSitemapEntries } from '@/lib/newsletter'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = createServerSupabaseClient()
@@ -28,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://agenticaiforgood.com/tools', lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: 'https://agenticaiforgood.com/mcp', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://agenticaiforgood.com/how-it-works', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: 'https://agenticaiforgood.com/newsletter', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
+    ...newsletterSitemapEntries(),
     { url: 'https://agenticaiforgood.com/stories', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
     { url: 'https://agenticaiforgood.com/heroes', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: 'https://agenticaiforgood.com/philosophy', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
