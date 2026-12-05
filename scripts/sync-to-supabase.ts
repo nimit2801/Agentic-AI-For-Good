@@ -53,7 +53,7 @@ interface ToolYaml {
  * Builds the rich text used for embedding generation.
  * The more context here, the better semantic search works.
  */
-function buildEmbeddingText(tool: ToolYaml, slug: string): string {
+function buildEmbeddingText(tool: ToolYaml, _slug: string): string {
   return [
     `${tool.name}: ${tool.description}`,
     '',

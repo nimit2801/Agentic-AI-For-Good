@@ -59,7 +59,7 @@ async function fetchGitHubStats(owner: string, repo: string): Promise<GitHubStat
 }
 
 function parseGitHubUrl(url: string): { owner: string; repo: string } | null {
-  const match = url.match(/github\.com\/([^\/]+)\/([^\/]+)/)
+  const match = url.match(/github\.com\/([^/]+)\/([^/]+)/)
   if (!match) return null
   return { owner: match[1], repo: match[2].replace(/\.git$/, '') }
 }

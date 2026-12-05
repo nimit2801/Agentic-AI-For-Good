@@ -152,11 +152,12 @@ function extractDependencies(content: string, type: string): string[] {
   
   try {
     switch (type.toLowerCase()) {
-      case 'package.json':
+      case 'package.json': {
         const pkg = JSON.parse(content)
         deps.push(...Object.keys(pkg.dependencies || {}))
         deps.push(...Object.keys(pkg.devDependencies || {}))
         break
+      }
         
       case 'requirements.txt':
         content.split('\n').forEach(line => {
@@ -165,11 +166,12 @@ function extractDependencies(content: string, type: string): string[] {
         })
         break
         
-      case 'cargo.toml':
+      case 'cargo.toml': {
         // Simple regex for Rust dependencies
         const cargoMatches = content.matchAll(/^([a-zA-Z0-9_-]+)\s*=/gm)
         for (const m of cargoMatches) deps.push(m[1])
         break
+      }
         
       case 'go.mod':
         // Extract module paths, take last segment
@@ -182,7 +184,7 @@ function extractDependencies(content: string, type: string): string[] {
         })
         break
     }
-  } catch (e) {
+  } catch {
     // Parse errors are handled gracefully
   }
   

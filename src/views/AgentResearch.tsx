@@ -1,5 +1,4 @@
 'use client'
-import { useEffect, useState } from 'react'
 import researchData from '@/data/agent-research.json'
 
 type ResearchItem = {

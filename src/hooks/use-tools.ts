@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { supabase, type Tool } from '@/lib/supabase';
 
 export interface UseToolsOptions {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 // Mock useToolSearch to avoid real API calls
@@ -33,7 +33,7 @@ describe('ToolSearchBar — uncontrolled (Hero mode)', () => {
   })
 
   it('shows dropdown with results when focused and query > 1 char', async () => {
-    const mockTool = { id: '1', name: 'LangChain', slug: 'langchain', category: 'Agents', pricing: 'free', description: '', long_description: null, url: '', logo_url: null, tags: [], is_open_source: true, featured: false, approved: true, created_at: '', updated_at: '' }
+    const mockTool = { id: '1', name: 'LangChain', slug: 'langchain', category: 'Agents', pricing: 'free' as const, description: '', long_description: null, url: '', logo_url: null, tags: [], is_open_source: true, featured: false, approved: true, created_at: '', updated_at: '' }
     mockUseToolSearch.mockReturnValue({ results: [mockTool], loading: false, error: null, method: 'semantic' })
 
     render(<ToolSearchBar />)
@@ -82,7 +82,7 @@ describe('ToolSearchBar — controlled (Tools page mode)', () => {
   })
 
   it('does NOT show dropdown when noDropdown=true', async () => {
-    const mockTool = { id: '1', name: 'LangChain', slug: 'langchain', category: 'Agents', pricing: 'free', description: '', long_description: null, url: '', logo_url: null, tags: [], is_open_source: true, featured: false, approved: true, created_at: '', updated_at: '' }
+    const mockTool = { id: '1', name: 'LangChain', slug: 'langchain', category: 'Agents', pricing: 'free' as const, description: '', long_description: null, url: '', logo_url: null, tags: [], is_open_source: true, featured: false, approved: true, created_at: '', updated_at: '' }
     mockUseToolSearch.mockReturnValue({ results: [mockTool], loading: false, error: null, method: 'semantic' })
 
     render(<ToolSearchBar value="lang" onChange={() => {}} noDropdown />)

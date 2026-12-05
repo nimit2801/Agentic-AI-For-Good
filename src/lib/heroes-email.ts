@@ -20,6 +20,7 @@ export function escapeHtml(v: string): string {
 
 function stripControl(v: string): string {
   // Keep subjects single-line so user input can't inject headers or line breaks.
+  // eslint-disable-next-line no-control-regex -- stripping control characters is the point
   return v.replace(/[\r\n\t\u0000-\u001f\u007f]+/g, ' ').trim()
 }
 

@@ -39,7 +39,6 @@ export async function newsletterOgImage(opts: {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
           {logo ? (
-            // eslint-disable-next-line @next/next/no-img-element
             <img src={logo} width={64} height={64} alt="" />
           ) : (
             <div
