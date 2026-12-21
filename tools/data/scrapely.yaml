@@ -1,0 +1,29 @@
+name: Scrape.ly
+description: A cloud platform for running ready-made web scrapers and your own, with results as structured data through a REST API, Python and JavaScript SDKs, a CLI and a hosted MCP server for AI agents.
+tagline: Ready-made web scrapers in the cloud, with an MCP server for AI agents
+
+github_url: https://github.com/scrapely-app/scrapely-mcp
+website_url: https://scrape.ly
+docs_url: https://scrape.ly/docs
+
+category: Data
+tags: [scraping, web-data, mcp, api, python, javascript, agents]
+pricing: freemium
+is_open_source: false
+
+problem_solved: |
+  Getting public web data into an app or an AI agent usually means writing a scraper per site,
+  running it on your own servers, handling proxies and blocks, and fixing it every time the site
+  changes. Scrape.ly replaces that with a growing library of ready-made scrapers that run in the
+  cloud and return structured rows (JSON, CSV, Excel and more), plus a runtime for scrapers you
+  write yourself. Agents can find and run scrapers through the hosted MCP server at
+  https://mcp.scrape.ly instead of browsing pages themselves. The free plan includes $5 of usage
+  every month with no credit card.
+
+install_command: pip install scrapely-client
+
+use_cases:
+  - Give an AI agent live Google Maps, review or job listing data through the MCP server instead of having it browse pages
+  - Pull competitor product prices and stock from e-commerce sites on a daily schedule into Google Sheets or a database
+  - Collect public reviews from several sites into one table to feed a sentiment or RAG pipeline
+  - Run a custom scraper you wrote in Python or JavaScript in the cloud on a cron schedule, with webhooks when it finishes
