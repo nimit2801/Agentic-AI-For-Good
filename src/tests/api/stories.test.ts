@@ -30,8 +30,7 @@ describe('GET /api/stories', () => {
     mockChain.eq.mockReturnThis();
     mockChain.order.mockResolvedValue({ data: mockStories, error: null });
 
-    const req = new Request('http://localhost/api/stories');
-    const res = await GET(req);
+    const res = await GET();
 
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -46,8 +45,7 @@ describe('GET /api/stories', () => {
     mockChain.eq.mockReturnThis();
     mockChain.order.mockResolvedValue({ data: [], error: null });
 
-    const req = new Request('http://localhost/api/stories');
-    const res = await GET(req);
+    const res = await GET();
 
     expect(res.status).toBe(200);
     const body = await res.json();
@@ -65,8 +63,7 @@ describe('GET /api/stories', () => {
       error: { message: 'Database error' },
     });
 
-    const req = new Request('http://localhost/api/stories');
-    const res = await GET(req);
+    const res = await GET();
 
     expect(res.status).toBe(500);
     const body = await res.json();

@@ -5,7 +5,7 @@ tagline: MCP and CLI for Xcode iOS and macOS builds
 github_url: https://github.com/getsentry/MobileBuildMCP
 docs_url: https://github.com/getsentry/MobileBuildMCP
 
-install_command: npm install mobilebuildmcp
+install_command: npm install -g mobilebuildmcp@latest
 
 category: Dev Tools
 tags: [mcp, ios, macos, xcode, cli, sentry, agents]
@@ -20,6 +20,7 @@ problem_solved: |
   without leaving the agent loop.
 
 use_cases:
+  - Verify the CLI with mobilebuildmcp --help on a Mac with Xcode, then configure mobilebuildmcp mcp as the server in your client
   - Let a coding agent build and test an iOS app in the simulator through MCP
   - Drive xcodebuild, signing, and device install from a CLI in CI or a local session
   - Prime an agent with the MobileBuildMCP skill so it uses the right Xcode tools

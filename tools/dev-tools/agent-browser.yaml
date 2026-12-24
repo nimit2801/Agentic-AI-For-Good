@@ -21,7 +21,8 @@ problem_solved: |
   screenshot commands agents can call without writing a browser harness.
 
 use_cases:
-  - Let a coding agent fill a login form, click through a dashboard, and extract table data
+  - Run agent-browser install to download Chrome for Testing, then open an approved test URL and take a snapshot with agent-browser snapshot -i
+  - Let a coding agent fill a test login form, click through a dashboard, and extract table data
   - Snapshot a live page as an accessibility tree so an LLM can choose the next click
   - Run headless Chrome checks in CI for agent-generated UI without a custom Playwright runner
   - Install the discovery skill so Claude Code or Codex can browse docs while implementing a feature

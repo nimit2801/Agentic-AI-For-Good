@@ -1,17 +1,16 @@
 name: Agent Reach
 description: >
-  Agent Reach gives AI coding agents one-click access to the entire internet.
-  It auto-installs and configures CLI tools for Twitter, Reddit, YouTube,
-  GitHub, Bilibili, XiaoHongShu, and other platforms — all free, no API keys
-  required. Built-in diagnostics via agent-reach doctor verify connectivity
-  across all channels.
-tagline: Give your AI agent eyes to see the entire internet
+  Agent Reach installs a skill and channel tools that let coding agents read public
+  web pages and supported social content. Availability varies by channel and
+  account. Use the official GitHub release. The identically named PyPI package
+  belongs to a different project.
+tagline: Read public pages and video transcripts from a coding agent
 
 github_url: https://github.com/Panniantong/Agent-Reach
 website_url: https://github.com/Panniantong/Agent-Reach
-docs_url: https://github.com/Panniantong/Agent-Reach/tree/main/docs
+docs_url: https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md
 
-install_command: pip install agent-reach
+install_command: uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
 
 category: Agents
 tags: [python, cli, ai-agents, web-scraper, automation, mcp, twitter, reddit, youtube, open-source]
@@ -20,15 +19,11 @@ is_open_source: true
 license: MIT
 
 problem_solved: |
-  AI coding agents struggle to access social platforms and web content due to
-  expensive paywalled APIs, geo-blocking, login requirements, and server IP
-  blocks. Agent Reach eliminates the manual effort of finding, installing, and
-  configuring per-platform tools by auto-installing upstream CLIs and providing
-  unified diagnostics — giving any AI agent internet access with zero API fees.
+  An agent researching a public video and a linked article may need several
+  readers. Agent Reach sets up channel tools and reports which ones are available.
+  Review the selected channels before using a signed-in account.
 
 use_cases:
-  - Read Twitter/X tweets and search timelines without paying expensive API fees
-  - Extract YouTube video subtitles for AI summarization across 1800+ video sites
-  - Search and read Reddit discussions for community insights on bugs and products
-  - "Access Bilibili and XiaoHongShu content bypassing geo-restrictions and login barriers"
-  - Read any web URL as clean Markdown via Jina Reader for AI consumption
+  - Run agent-reach setup after installation and review the channel report before requesting content
+  - Ask Claude Code or Codex to summarize an available public YouTube transcript with its source URL
+  - Compare a public article with related Reddit discussions and flag channels that could not be read

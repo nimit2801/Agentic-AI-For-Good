@@ -96,7 +96,7 @@ export function useToolSearch(query: string, options?: UseToolSearchOptions) {
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [method, setMethod] = useState<'semantic' | 'keyword' | 'fallback-text' | 'keyword-fallback' | 'none'>('none');
+  const [method, setMethod] = useState<'semantic' | 'keyword' | 'fallback-text' | 'keyword-fallback' | 'reviewed' | 'none'>('none');
 
   useEffect(() => {
     async function searchTools() {

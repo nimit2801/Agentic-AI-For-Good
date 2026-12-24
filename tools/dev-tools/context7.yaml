@@ -6,7 +6,7 @@ github_url: https://github.com/upstash/context7
 website_url: https://context7.com
 docs_url: https://context7.com/docs/resources/all-clients
 
-install_command: npm install ctx7
+install_command: npx ctx7 setup
 
 category: Dev Tools
 tags: [mcp, documentation, agents, upstash, cli, npm]
@@ -23,5 +23,5 @@ problem_solved: |
 use_cases:
   - Ask an agent to implement a Next.js or Supabase flow with live Context7 docs
   - Pin a library id and version in the prompt so docs skip fuzzy matching
-  - Install the ctx7 CLI skill in Cursor, Claude Code, or OpenCode
+  - Use Node.js 22.13 or newer for interactive setup, review the OAuth request and choose CLI skills or MCP for your client
   - Point an MCP client at mcp.context7.com with an API key for native doc tools

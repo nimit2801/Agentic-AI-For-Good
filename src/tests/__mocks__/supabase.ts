@@ -24,6 +24,7 @@ export const createMockChain = () => {
 export const mockChain = createMockChain();
 
 export const mockSupabaseClient = {
+  rpc: vi.fn(),
   from: vi.fn().mockReturnValue(mockChain),
   auth: {
     getSession: vi.fn().mockResolvedValue({ data: { session: null } }),

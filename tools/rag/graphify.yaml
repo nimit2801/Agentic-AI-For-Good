@@ -5,13 +5,13 @@ tagline: Turn any codebase into a queryable knowledge graph for AI assistants
 github_url: https://github.com/Graphify-Labs/graphify
 website_url: https://graphify.dev
 docs_url: https://graphify.dev/docs
-install_command: pip install graphifyy
+install_command: uv tool install graphifyy
 
 category: RAG
 tags: [knowledge-graph, rag, code-analysis, ai-assistant, graph, embedding]
 pricing: free
 is_open_source: true
-license: MIT
+license: Apache-2.0
 
 problem_solved: |
   AI coding assistants struggle with large codebases — they lack awareness of the full project
@@ -23,7 +23,8 @@ problem_solved: |
   understanding.
 
 use_cases:
-  - Create a searchable knowledge graph of your entire codebase for context-aware AI code generation
+  - Run graphify install for Claude Code or graphify install --platform codex for Codex after installing the CLI
+  - Build a graph in a test repo, then check one reported caller against the source before planning a refactor
   - Trace data flow across application code, database schema, and infrastructure definitions in one query
   - Integrate project documentation, API specs, and architecture diagrams into a unified graph for AI assistants
   - Query cross-file dependencies and relationships during refactoring or onboarding to a new codebase

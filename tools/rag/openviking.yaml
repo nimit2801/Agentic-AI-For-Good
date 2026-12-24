@@ -4,7 +4,7 @@ tagline: Context database that unifies agent memory, knowledge, and skills
 
 github_url: https://github.com/volcengine/OpenViking
 website_url: https://openviking.ai
-docs_url: https://docs.openviking.ai
+docs_url: https://docs.openviking.ai/en/agents/mcp
 install_command: pip install openviking
 
 category: RAG
@@ -17,7 +17,8 @@ problem_solved: |
   Agent memory is usually a black box of embeddings you cannot inspect or scope. OpenViking stores knowledge, memories, and skills as a virtual filesystem with directory-aware search and layered summaries so agents retrieve the right subtree, and humans can read or edit what was stored.
 
 use_cases:
-  - Give Claude Code, Cursor, or Hermes long-term memory via OpenViking MCP
+  - Connect to a configured OpenViking server through MCP for explicit lookups and saves. Installing the Python package alone does not connect the agent.
+  - For automatic recall and turn capture in Claude Code or Codex, review the plugin hooks and what they store before enabling them
   - Index a repo as viking:// resources and search a project subtree, not the whole store
   - Compile sessions into inspectable Markdown memories and knowledge pages
   - Run directory-aware RAG so agents read L0/L1 summaries before loading full docs

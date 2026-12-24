@@ -130,6 +130,7 @@ async function handleSearchTools(args: {
       category: args.category,
     }),
   })
+  if (!res.ok) throw new Error('Catalog search is temporarily unavailable. Please retry.')
   const data = await res.json()
   const tools = data.results ?? []
 

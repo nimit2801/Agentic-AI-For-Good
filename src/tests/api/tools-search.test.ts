@@ -129,6 +129,72 @@ describe('POST /api/tools/search', () => {
   })
 })
 
+describe('resilient POST search', () => {
+  const search = (query: string, options = {}) => POST(new Request('http://localhost/api/tools/search', {
+    method: 'POST', body: JSON.stringify({ query, ...options }),
+  }))
+
+  beforeEach(() => {
+    process.env.OPENAI_API_KEY = 'test-key'
+  })
+
+  it('uses keyword matches after an embedding failure and respects filters', async () => {
+    mockEmbeddingCreate.mockRejectedValueOnce(new Error('provider quota'))
+    const hit = mockTool({ tags: ['cli'] })
+    mockSupabaseClient.rpc = vi.fn().mockResolvedValue({ data: [hit,
+      mockTool({ tags: ['cli'], category: 'Other' }), mockTool({ tags: ['mcp'] })] })
+    const result = await search('LangChain', { category: 'Agents', tags: ['cli'] })
+    expect(await result.json()).toEqual({ method: 'keyword-fallback', count: 1, results: [hit] })
+  })
+
+  it('looks beyond empty vectors and prioritizes a matching slug', async () => {
+    mockEmbeddingCreate.mockResolvedValueOnce({ data: [{ embedding: [1] }] })
+    const hit = mockTool({ name: 'Agent Browser', slug: 'agent-browser' })
+    const rpc = vi.fn().mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({ data: [mockTool(), hit] })
+    mockSupabaseClient.rpc = rpc
+    const result = await search('agent-browser', { limit: 1 })
+    expect((await result.json()).results).toEqual([hit])
+    expect(rpc).toHaveBeenLastCalledWith('keyword_search_tools', expect.objectContaining({ search_query: 'agent browser' }))
+  })
+
+  it.each([
+    ['Test a login form through the browser using MCP', 'playwright-mcp'],
+    ['Use Codex to inspect a slow page in Chrome and find the network bottleneck', 'chrome-devtools-mcp'],
+    ['Get version-specific library documentation in Claude Code', 'context7'],
+    ['Build and test an iOS app on a simulator', 'mobilebuildmcp'],
+    ['Inspect an Excel file from the terminal', 'officecli'],
+    ['Map dependencies in this repo', 'graphify'],
+    ['Take a browser snapshot via CLI', 'agent-browser'],
+  ])('prioritizes an approved match for %s', async (query, slug) => {
+    const hit = mockTool({ slug })
+    const chain = { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(),
+      limit: vi.fn().mockResolvedValue({ data: [hit] }) }
+    mockSupabaseClient.rpc = vi.fn().mockResolvedValue({ data: [] })
+    mockSupabaseClient.from = vi.fn().mockReturnValue(chain)
+    const result = await search(query, { useSemantic: false })
+    expect(await result.json()).toEqual({ method: 'reviewed', count: 1, results: [hit] })
+    expect(chain.eq).toHaveBeenCalledWith('approved', true)
+    expect(chain.eq).toHaveBeenCalledWith('slug', slug)
+    expect(mockSupabaseClient.rpc).not.toHaveBeenCalled()
+  })
+
+  it.each(['test a browser without MCP', 'test a browser with CLI and MCP', 'build a weather app'])(
+    'does not force a recommendation for %s', async (query) => {
+      mockSupabaseClient.rpc = vi.fn().mockResolvedValue({ data: [] })
+      const result = await search(query, { useSemantic: false })
+      expect((await result.json()).results).toEqual([])
+      expect(mockSupabaseClient.from).not.toHaveBeenCalled()
+    })
+
+  it('reports failed search without exposing upstream errors', async () => {
+    mockEmbeddingCreate.mockRejectedValueOnce(new Error('provider quota'))
+    mockSupabaseClient.rpc = vi.fn().mockRejectedValue(new Error('database details'))
+    const result = await search('context7')
+    expect(result.status).toBe(503)
+    expect(await result.json()).toEqual({ error: 'Search unavailable' })
+  })
+})
+
 describe('GET /api/tools/search', () => {
   beforeEach(() => {
     vi.clearAllMocks()
