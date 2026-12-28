@@ -1,0 +1,29 @@
+name: Health Vietnam
+description: >-
+  Open 15-language health and clinical reference directory (CC BY 4.0) with 5 installable SKILL.md agent skills,
+  16 free browser-private clinical calculators (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, HbA1c),
+  and a zero-auth Streamable HTTP Remote MCP server (https://healthvietnam.com/mcp) for informational guidance.
+tagline: Clinical reference skills, calculators & zero-auth Remote MCP
+
+github_url: https://github.com/healthvietnam/healthvietnam.com
+website_url: https://healthvietnam.com/en/ai-agent
+docs_url: https://github.com/healthvietnam/healthvietnam.com/tree/main/mcp
+install_command: npx -y skills add healthvietnam/healthvietnam.com
+
+category: Agents
+tags: [healthcare, medical, nutrition, mcp, agent-skills, clinical-calculators, multilingual]
+pricing: free
+is_open_source: false
+license: CC-BY-4.0
+
+problem_solved: >-
+  AI agents answering health, nutrition, and lab-interpretation questions often hallucinate reference ranges or miss
+  WHO Asia-Pacific thresholds and SI mmol/L conversions. Health Vietnam replaces manual guideline lookups with 5
+  installable SKILL.md skills, a zero-auth Remote MCP endpoint (6 read-only tools, 37 stateless calculators), and
+  canonical 15-language medical guides (CC BY 4.0 directory and skills on GitHub; hosted MCP/calculators on healthvietnam.com).
+
+use_cases:
+  - Connect an AI agent to https://healthvietnam.com/mcp without API keys to calculate WHO Asia-Pacific BMI, TDEE, eGFR, or FIB-4.
+  - Install 5 clinical and nutrition SKILL.md skills into Claude Code, Cursor, or Codex with npx skills add.
+  - Ground multilingual Southeast Asian health Q&A across 8 live web editions and 7 gateway locales with canonical citations.
+  - Run 16 free browser-private clinical and SI lab-unit conversion calculators without signup or health-data uploads.
