@@ -1,4 +1,5 @@
 import { createServerSupabaseClient } from '@/lib/supabase-server'
+import { credits } from '@/lib/curators'
 import StoryDetail from '@/views/StoryDetail'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -43,5 +44,6 @@ export default async function StoryDetailPage({ params }: Props) {
 
   if (!story) notFound()
 
-  return <StoryDetail story={story} />
+  const curators = await credits(slug)
+  return <StoryDetail story={story} curators={curators.map(c => c.name)} />
 }

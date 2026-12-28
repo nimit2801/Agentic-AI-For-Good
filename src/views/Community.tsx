@@ -161,6 +161,7 @@ export default function Community() {
           <p className="text-[#6B6560] text-lg lg:text-xl leading-relaxed">
             Connect with builders, researchers, and thinkers working at the frontier of agentic AI.
             Find us wherever you are.
+            <a href="/collaborate" className="mt-4 block underline underline-offset-4 text-[#914123]">Curate with us and record a walkthrough →</a>
           </p>
         </div>
 

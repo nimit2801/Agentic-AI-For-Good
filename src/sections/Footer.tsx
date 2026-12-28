@@ -13,6 +13,7 @@ const footerLinks = [
   { label: 'Philosophy', href: '/philosophy' },
   { label: 'Our Story', href: '/story' },
   { label: 'Use Cases', href: '/stories' },
+  { label: 'Curate with us', href: '/collaborate' },
   { label: 'Book a Call', href: 'https://cal.com/nimit2801/aaifg', external: true },
 ]
 

@@ -63,9 +63,10 @@ function formatInline(text: string) {
 
 interface Props {
   story: Story
+  curators?: string[]
 }
 
-export default function StoryDetail({ story }: Props) {
+export default function StoryDetail({ story, curators = [] }: Props) {
   const articleRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -126,6 +127,11 @@ export default function StoryDetail({ story }: Props) {
           <h1 className="display-heading text-[clamp(28px,3.5vw,44px)] text-[#1A1A1A] mb-4">
             {story.title}
           </h1>
+          {curators.length > 0 && (
+            <Link href="/collaborate#credits" className="inline-block underline text-[#914123] mb-4">
+              Curated with {curators.join(', ')}
+            </Link>
+          )}
 
           {story.subtitle && (
             <p className="text-[#6B6560] text-lg mb-4">{story.subtitle}</p>
