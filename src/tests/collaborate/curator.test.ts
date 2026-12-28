@@ -15,7 +15,7 @@ const api = vi.fn()
 const start = '2026-12-31T18:30:00.000Z'
 const options = (times = [start]) =>
   Response.json({ status: 'success', data: { day: times.map((start) => ({ start })) } })
-const post = (values: Record<string, string | File> = {}) => {
+const post = (values: Record<string, string | File> = {}, host = 'agenticaiforgood.com') => {
   const form = new FormData()
   for (const [key, value] of Object.entries({
     name: 'Test User',
@@ -31,7 +31,7 @@ const post = (values: Record<string, string | File> = {}) => {
   return POST(
     new Request('https://example.org/api/collaborate', {
       method: 'POST',
-      headers: { 'x-curator': 'confirm' },
+      headers: { 'x-curator': 'confirm', host },
       body: form,
     }),
   )
@@ -71,8 +71,19 @@ describe('recording window and Cal', () => {
     api.mockRejectedValueOnce(new Error())
     expect((await GET()).status).toBe(503)
   })
-  it('reviews in preview with only a read', async () => {
+  it('keeps preview and localhost read-only even with production variables', async () => {
+    for (const host of ['preview.vercel.app', 'localhost:3000', 'agenticaiforgood.com.example.org']) {
+      expect(await (await post({}, host)).json()).toEqual({ state: 'preview' })
+    }
+    expect(mocks.insert).not.toHaveBeenCalled()
+    expect(api).not.toHaveBeenCalled()
+  })
+  it('uses the production-only switch on AAIFG when the global environment label is shared', async () => {
     vi.stubEnv('VERCEL_ENV', 'preview')
+    expect(await (await post({}, 'www.agenticaiforgood.com')).json()).toEqual({ state: 'interest' })
+  })
+  it('reviews in preview with only a read', async () => {
+    vi.stubEnv('CURATOR_INTAKE', undefined)
     api.mockResolvedValueOnce(options())
     expect(await (await post({ slot: start })).json()).toEqual({ state: 'preview' })
     expect(mocks.insert).not.toHaveBeenCalled()

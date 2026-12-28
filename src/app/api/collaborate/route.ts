@@ -78,7 +78,7 @@ export async function POST(req: Request) {
       return fail('Could not verify the slot. Retry or send just your topic.', 503)
     }
   }
-  if (!liveIntake()) return reply({ state: 'preview' })
+  if (!liveIntake(req.headers.get('host'))) return reply({ state: 'preview' })
   const db = createServerSupabaseClient()
   const { error } = await db.from('curator_requests').insert({
     id,

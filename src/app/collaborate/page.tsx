@@ -1,3 +1,4 @@
+import { headers } from 'next/headers'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Mic2, ArrowUpRight } from 'lucide-react'
@@ -65,7 +66,7 @@ export default async function Collaborate() {
             How curator credits work ↓
           </a>
         </div>
-        <CuratorForm live={liveIntake()} />
+        <CuratorForm live={liveIntake((await headers()).get('host'))} />
       </div>
       <section id="credits" className="scroll-mt-32 border-t border-black/15 mt-16 pt-10">
         <h2 className="display-heading text-3xl">Curator credits</h2>
