@@ -1,0 +1,16 @@
+name: Agent Tools Pricing Watch
+description: Compare pairs of public pricing snapshots locally with Node.js. Generate a Markdown brief that separates changed currency amounts from missing data and unchanged amounts. Hosted collection is optional and billed separately.
+github_url: https://github.com/Damfortx/agent-tools-x402
+website_url: https://locomotive-production-fccf7f06.up.railway.app/watch
+docs_url: https://github.com/Damfortx/agent-tools-x402/blob/main/AGENCY.md
+tagline: Review pricing changes without treating a failed capture as a price cut
+category: Monitoring
+tags: [javascript, monitoring, pricing, markdown, x402]
+pricing: freemium
+is_open_source: false
+problem_solved: |
+  A raw page diff flags reordered plans and missing sections. This free local comparison groups currency amounts for each supplied snapshot pair and flags truncated or empty captures before an agent replaces a baseline. The reviewer still checks billing periods and discounts.
+use_cases:
+  - Generate a weekly Markdown report from saved SaaS pricing snapshots.
+  - Identify missing currency markers before updating an automated pricing baseline.
+  - Filter out changes in the order of price amounts when reviewing a monitored section.
