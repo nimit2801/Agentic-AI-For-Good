@@ -1,0 +1,23 @@
+name: Manor AI
+description: >-
+  Manor AI is a workspace platform for agents, tasks, tools, and knowledge that gives businesses AI agent workspaces.
+  Use the hosted Manor Cloud or run the repository locally with Docker Compose.
+  Agents work through goals, tasks, scoped tools, workspace knowledge, and human approval gates, and leave status, evidence, and audit history.
+problem_solved: >-
+  Most AI products stop at chat, so teams lose shared context, durable tasks, scoped tools, approvals, and audit trails around their agents.
+  Manor AI puts people, agents, documents, tasks, goals, tools, credentials, and governance rules in one workspace.
+  Sensitive actions pause for human approval, and work leaves inspectable status and evidence instead of a one-off chat transcript.
+use_cases:
+  - Create a workspace where agents run tasks using shared documents, knowledge, and scoped tools.
+  - Automate business workflows that pause for human approval before agents touch external systems.
+  - Review task status, evidence, comments, and audit trails after an agent finishes work.
+  - Connect agents to existing systems through webhooks, OAuth connectors, API keys, and MCP servers.
+github_url: https://github.com/manor-os/manor-ai
+website_url: https://manorai.xyz/
+docs_url: https://manor-os.github.io/docs/manor-ai/
+install_command: "git clone https://github.com/manor-os/manor-ai.git && cd manor-ai && cp .env.example .env && docker compose up --build -d"
+tagline: AI agent workspaces for businesses, on Manor Cloud or Docker Compose
+category: Agents
+tags: [agents, workspace, human-in-the-loop, docker-compose, governance, mcp]
+pricing: freemium
+is_open_source: true
